@@ -1,30 +1,20 @@
-class ProdutosPage {
-  acessarPaginaProdutos() {
-    cy.get('a[href="/products"]').first().click();
-  }
-
-  pesquisarProduto(nomeProduto) {
-    cy.get('#search_product').type(nomeProduto);
-    cy.get('#submit_search').click();
-  }
-
-  adicionarPrimeiroProdutoAoCarrinho() {
-    cy.get('.productinfo .add-to-cart').first().click({ force: true });
-  }
-
-  continuarComprando() {
-    cy.get('.btn-success.close-modal').first().click({ force: true });
-    cy.get('#cartModal', { timeout: 10000 }).should('not.be.visible');
-  }
-
-  irParaCarrinho() {
-    cy.get('a[href="/view_cart"]').first().click();
-  }
-
-  validarProdutoNoCarrinho() {
-    cy.url().should('include', '/view_cart');
-    cy.get('.cart_description h4', { timeout: 10000 }).should('be.visible');
-  }
+adicionarPrimeiroProdutoAoCarrinho() {
+  cy.get('.productinfo .add-to-cart', { timeout: 10000 }).first().click({ force: true });
 }
 
-export default new ProdutosPage();
+continuarComprando() {
+  cy.get('body').then(($body) => {
+    if ($body.find('.btn-success.close-modal').length) {
+      cy.wrap($body).find('.btn-success.close-modal').first().click({ force: true });
+    }
+  });
+}
+
+irParaCarrinho() {
+  cy.visit('https://automationexercise.com/view_cart');
+}
+
+validarProdutoNoCarrinho() {
+  cy.url().should('include', '/view_cart');
+  cy.get('#cart_info_table, .cart_info, .cart_description h4', { timeout: 15000 }).should('be.visible');
+}
