@@ -11,7 +11,7 @@
   "license": "ISC",
   "type": "commonjs",
   "devDependencies": {
-    "cypress": "^15.21.1"
+    "cypress": "^15.21.2"
   },
   "dependencies": {
     "ansi-escapes": "^7.3.0",
